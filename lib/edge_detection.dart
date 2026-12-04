@@ -8,14 +8,14 @@ class EdgeDetection {
   /// Call this method to scan the object edge in live camera.
   static Future<bool> detectEdge(String saveTo,
       {
-        bool canUseGallery: true,
-        String androidScanTitle: "Scanning",
-        String androidCropTitle: "Crop",
-        String androidCropBlackWhiteTitle: "Black White",
-        String androidCropReset: "Reset",
-        String scanningNote: "scanning_note",
-        String croppingNote: "cropping_note",
-        String croppedNote: "cropped_note",
+        bool canUseGallery = true,
+        String androidScanTitle = "Scanning",
+        String androidCropTitle = "Crop",
+        String androidCropBlackWhiteTitle = "Black White",
+        String androidCropReset = "Reset",
+        String scanningNote = "scanning_note",
+        String croppingNote = "cropping_note",
+        String croppedNote = "cropped_note",
       }) async {
     return await _channel.invokeMethod('edge_detect', {
       'save_to': saveTo,
@@ -33,11 +33,11 @@ class EdgeDetection {
   /// Call this method to scan the object edge from a gallery image.
   static Future<bool> detectEdgeFromGallery(String saveTo,
       {
-        String androidCropTitle: "Crop",
-        String androidCropBlackWhiteTitle: "Black White",
-        String androidCropReset: "Reset",
-        String croppingNote: "cropping_note",
-        String croppedNote: "cropped_note",
+        String androidCropTitle = "Crop",
+        String androidCropBlackWhiteTitle = "Black White",
+        String androidCropReset = "Reset",
+        String croppingNote = "cropping_note",
+        String croppedNote = "cropped_note",
       }) async {
     print('aqui1:$saveTo');
     return await _channel.invokeMethod('edge_detect_gallery', {

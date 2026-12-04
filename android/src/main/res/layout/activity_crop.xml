@@ -4,29 +4,30 @@
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <ImageView
-        android:id="@+id/picture_cropped"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_centerInParent="true" />
-
-    <!-- <RelativeLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_centerInParent="true"> -->
-
-    <ImageView
-        android:id="@+id/paper"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
-
-    <com.sample.edgedetection.view.PaperRectangle
-        android:id="@+id/paper_rect"
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/colorTransparent" />
+        android:layout_alignParentTop="true"
+        android:layout_above="@+id/textViewCrop">
 
-    <!-- </RelativeLayout> -->
+        <ImageView
+            android:id="@+id/picture_cropped"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true" />
+
+        <ImageView
+            android:id="@+id/paper"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <com.sample.edgedetection.view.PaperRectangle
+            android:id="@+id/paper_rect"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/colorTransparent" />
+
+    </RelativeLayout>
 
     <!--<TextView
         android:id="@+id/crop"

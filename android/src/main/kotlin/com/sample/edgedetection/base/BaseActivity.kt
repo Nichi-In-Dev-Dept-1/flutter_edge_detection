@@ -1,10 +1,16 @@
 package com.sample.edgedetection.base
 
+import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
-import android.view.View
-import android.view.WindowManager
+import android.widget.FrameLayout
+import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.Toolbar
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import com.sample.edgedetection.R
 
 abstract class BaseActivity : AppCompatActivity() {
@@ -13,41 +19,43 @@ abstract class BaseActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(provideContentViewId())
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        setContentView(R.layout.activity_base)
+
+        val rootContainer = findViewById<LinearLayout>(R.id.root_container)
+        ViewCompat.setOnApplyWindowInsetsListener(rootContainer) { view, windowInsets ->
+            val insets = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            view.setPadding(insets.left, insets.top, insets.right, insets.bottom)
+            WindowInsetsCompat.CONSUMED
+        }
+        ViewCompat.requestApplyInsets(rootContainer)
+
+        val toolbar = findViewById<Toolbar>(R.id.toolbar)
+        if (supportActionBar == null) {
+            setSupportActionBar(toolbar)
+        } else {
+            toolbar.visibility = android.view.View.GONE
+        }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
+        val contentContainer = findViewById<FrameLayout>(R.id.content_container)
+        layoutInflater.inflate(provideContentViewId(), contentContainer, true)
+
         initPresenter()
-        transparentStatusBar()
+        configureSystemBars()
         prepare()
     }
 
-    private fun transparentStatusBar(
-        statusBarColor: Int = resources.getColor(R.color.colorPrimary)
-    ) {
-        var systemUiVisibility = 0
-        // Use a dark scrim by default since light status is API 23+
-        // Use a dark scrim by default since light nav bar is API 27+
-        val winParams = window.attributes
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            systemUiVisibility = systemUiVisibility or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-            systemUiVisibility = systemUiVisibility or
-                View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
-                View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-            window.decorView.systemUiVisibility = systemUiVisibility
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT && Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP) {
-            winParams.flags = winParams.flags or
-                WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS
-        }
+    private fun configureSystemBars() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            winParams.flags = winParams.flags and
-                (WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS).inv()
-            window.statusBarColor = statusBarColor
+            window.statusBarColor = Color.TRANSPARENT
+            window.navigationBarColor = Color.TRANSPARENT
         }
-
-        window.attributes = winParams
+        val controller = WindowInsetsControllerCompat(window, window.decorView)
+        controller.isAppearanceLightStatusBars = false
+        controller.isAppearanceLightNavigationBars = false
     }
 
     abstract fun provideContentViewId(): Int

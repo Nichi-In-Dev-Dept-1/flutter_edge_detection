@@ -7,12 +7,14 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatefulWidget {
+  const MyApp({Key? key}) : super(key: key);
+
   @override
-  _MyAppState createState() => _MyAppState();
+  State<MyApp> createState() => _MyAppState();
 }
 
 class _MyAppState extends State<MyApp> {
@@ -52,9 +54,9 @@ class _MyAppState extends State<MyApp> {
         croppedNote: "CROPPEDDDDDD",
         croppingNote: "CROPPPPPPINGGG"
       );
-      print("success: $success");
+      debugPrint("success: $success");
     } catch (e) {
-      print(e);
+      debugPrint(e.toString());
     }
 
     // If the widget was removed from the tree while the asynchronous platform
@@ -82,9 +84,9 @@ class _MyAppState extends State<MyApp> {
         croppedNote: "CROPPEDDDDDD",
         croppingNote: "CROPPPPPPINGGG"
       );
-      print("success: $success");
+      debugPrint("success: $success");
     } catch (e) {
-      print(e);
+      debugPrint(e.toString());
     }
 
     // If the widget was removed from the tree while the asynchronous platform

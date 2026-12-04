@@ -117,24 +117,35 @@ class PaperRectangle : View {
         return listOf(tl, tr, br, bl)
     }
 
-    override fun onDraw(canvas: Canvas?) {
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        if (cropMode && w > 0 && h > 0 && oldw > 0 && oldh > 0 && (w != oldw || h != oldh)) {
+            reverseSize()
+            ratioX = ratioX * oldw / w
+            ratioY = ratioY * oldh / h
+            resize()
+            movePoints()
+        }
+    }
+
+    override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
 
         rectPaint.color = resources.getColor(R.color.darkBlue)
         rectPaint.strokeWidth = 6F
         rectPaint.style = Paint.Style.STROKE
-        canvas?.drawPath(path, rectPaint)
+        canvas.drawPath(path, rectPaint)
 
         rectPaint.color = Color.argb(128, 255, 255, 255)
         rectPaint.strokeWidth = 0F
         rectPaint.style = Paint.Style.FILL
-        canvas?.drawPath(path, rectPaint)
+        canvas.drawPath(path, rectPaint)
 
         if (cropMode) {
-            canvas?.drawCircle(tl.x.toFloat(), tl.y.toFloat(), 20F, circlePaint)
-            canvas?.drawCircle(tr.x.toFloat(), tr.y.toFloat(), 20F, circlePaint)
-            canvas?.drawCircle(bl.x.toFloat(), bl.y.toFloat(), 20F, circlePaint)
-            canvas?.drawCircle(br.x.toFloat(), br.y.toFloat(), 20F, circlePaint)
+            canvas.drawCircle(tl.x.toFloat(), tl.y.toFloat(), 20F, circlePaint)
+            canvas.drawCircle(tr.x.toFloat(), tr.y.toFloat(), 20F, circlePaint)
+            canvas.drawCircle(bl.x.toFloat(), bl.y.toFloat(), 20F, circlePaint)
+            canvas.drawCircle(br.x.toFloat(), br.y.toFloat(), 20F, circlePaint)
         }
     }
 

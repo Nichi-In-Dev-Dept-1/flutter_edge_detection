@@ -25,6 +25,7 @@ class CropActivity : BaseActivity(), ICropView.Proxy {
     override fun prepare() {
         this.initialBundle = intent.getBundleExtra(EdgeDetectionHandler.INITIAL_BUNDLE) as Bundle
         this.title = initialBundle.getString(EdgeDetectionHandler.CROP_TITLE)
+        findViewById<TextView>(R.id.textViewCrop).text = initialBundle.getString(EdgeDetectionHandler.CROPPING_NOTE)
 
         if(resources.getBoolean(R.bool.portrait_only)){
             Log.d("ORIENTATION changeeee","${resources.getBoolean(R.bool.portrait_only)}")
